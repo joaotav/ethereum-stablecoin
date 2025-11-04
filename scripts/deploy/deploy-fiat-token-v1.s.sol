@@ -22,6 +22,7 @@ import "forge-std/console.sol"; // solhint-disable no-global-import, no-console
 import { Script } from "forge-std/Script.sol";
 import { FiatTokenProxy } from "../../contracts/v1/FiatTokenProxy.sol";
 import { FiatTokenV1 } from "../../contracts/v1/FiatTokenV1.sol";
+
 // import { MasterMinter } from "../../contracts/minting/MasterMinter.sol";
 
 /**
@@ -105,10 +106,7 @@ contract DeployFiatTokenV1 is Script {
      */
     function _deploy(address _impl)
         internal
-        returns (
-            FiatTokenV1,
-            FiatTokenProxy
-        )
+        returns (FiatTokenV1, FiatTokenProxy)
     {
         vm.startBroadcast(deployerPrivateKey);
 
@@ -162,10 +160,7 @@ contract DeployFiatTokenV1 is Script {
      */
     function deploy(address _impl)
         external
-        returns (
-            FiatTokenV1,
-            FiatTokenProxy
-        )
+        returns (FiatTokenV1, FiatTokenProxy)
     {
         return _deploy(_impl);
     }
@@ -173,14 +168,7 @@ contract DeployFiatTokenV1 is Script {
     /**
      * @notice main function that will be run by forge
      */
-    function run()
-        external
-        returns (
-            FiatTokenV1,
-            FiatTokenProxy
-        )
-    {
+    function run() external returns (FiatTokenV1, FiatTokenProxy) {
         return _deploy(impl);
     }
 }
-
