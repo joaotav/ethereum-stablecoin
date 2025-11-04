@@ -22,7 +22,7 @@ import "forge-std/console.sol"; // solhint-disable no-global-import, no-console
 import { Script } from "forge-std/Script.sol";
 import { FiatTokenProxy } from "../../contracts/v1/FiatTokenProxy.sol";
 import { FiatTokenV1 } from "../../contracts/v1/FiatTokenV1.sol";
-import { MasterMinter } from "../../contracts/minting/MasterMinter.sol";
+// import { MasterMinter } from "../../contracts/minting/MasterMinter.sol";
 
 /**
  * A utility script to deploy Fiat Token V1 contract
@@ -34,7 +34,7 @@ contract DeployFiatTokenV1 is Script {
     address private immutable THROWAWAY_ADDRESS = address(1);
 
     address private impl;
-    address private masterMinterOwner;
+    address private masterMinter;
     address private proxyAdmin;
     address private owner;
     address private pauser;
@@ -58,7 +58,7 @@ contract DeployFiatTokenV1 is Script {
 
         impl = vm.envOr("FIAT_TOKEN_IMPLEMENTATION_ADDRESS", address(0));
         proxyAdmin = vm.envAddress("PROXY_ADMIN_ADDRESS");
-        masterMinterOwner = vm.envAddress("MASTER_MINTER_OWNER_ADDRESS");
+        masterMinter = vm.envAddress("MASTER_MINTER_OWNER_ADDRESS");
         owner = vm.envAddress("OWNER_ADDRESS");
 
         // Pauser and blacklister addresses can default to owner address
@@ -73,7 +73,7 @@ contract DeployFiatTokenV1 is Script {
         console.log("TOKEN_DECIMALS: '%s'", tokenDecimals);
         console.log("FIAT_TOKEN_IMPLEMENTATION_ADDRESS: '%s'", impl);
         console.log("PROXY_ADMIN_ADDRESS: '%s'", proxyAdmin);
-        console.log("MASTER_MINTER_OWNER_ADDRESS: '%s'", masterMinterOwner);
+        console.log("MASTER_MINTER_ADDRESS: '%s'", masterMinter);
         console.log("OWNER_ADDRESS: '%s'", owner);
         console.log("PAUSER_ADDRESS: '%s'", pauser);
         console.log("BLACKLISTER_ADDRESS: '%s'", blacklister);
@@ -84,12 +84,18 @@ contract DeployFiatTokenV1 is Script {
      */
     function getOrDeployImpl(address _impl) internal returns (FiatTokenV1) {
         if (_impl != address(0)) {
-            console.log("Using existing FiatTokenV1 implementation at: %s", _impl);
+            console.log(
+                "Using existing FiatTokenV1 implementation at: %s",
+                _impl
+            );
             return FiatTokenV1(_impl);
         } else {
             console.log("Deploying new FiatTokenV1 implementation...");
             FiatTokenV1 newImpl = new FiatTokenV1();
-            console.log("New FiatTokenV1 implementation deployed at: %s", address(newImpl));
+            console.log(
+                "New FiatTokenV1 implementation deployed at: %s",
+                address(newImpl)
+            );
             return newImpl;
         }
     }
@@ -101,7 +107,6 @@ contract DeployFiatTokenV1 is Script {
         internal
         returns (
             FiatTokenV1,
-            MasterMinter,
             FiatTokenProxy
         )
     {
@@ -115,10 +120,10 @@ contract DeployFiatTokenV1 is Script {
         FiatTokenProxy proxy = new FiatTokenProxy(address(fiatTokenV1));
 
         // Now that the proxy contract has been deployed, we can deploy the master minter.
-        MasterMinter masterMinter = new MasterMinter(address(proxy));
+        // MasterMinter masterMinter = new MasterMinter(address(proxy));
 
         // Change the master minter to be owned by the master minter owner
-        masterMinter.transferOwnership(masterMinterOwner);
+        // masterMinter.transferOwnership(masterMinterOwner);
 
         // Now that the master minter is set up, we can go back to setting up the proxy and
         // implementation contracts.
@@ -135,7 +140,7 @@ contract DeployFiatTokenV1 is Script {
             tokenSymbol,
             tokenCurrency,
             tokenDecimals,
-            address(masterMinter),
+            masterMinter,
             pauser,
             blacklister,
             owner
@@ -146,10 +151,10 @@ contract DeployFiatTokenV1 is Script {
         console.log("\n=== Deployment Summary ===");
         console.log("FiatTokenV1 Implementation: %s", address(fiatTokenV1));
         console.log("FiatTokenProxy: %s", address(proxy));
-        console.log("MasterMinter: %s", address(masterMinter));
+        console.log("MasterMinter (address): %s", masterMinter);
         console.log("==========================\n");
 
-        return (fiatTokenV1, masterMinter, proxy);
+        return (fiatTokenV1, proxy);
     }
 
     /**
@@ -159,7 +164,6 @@ contract DeployFiatTokenV1 is Script {
         external
         returns (
             FiatTokenV1,
-            MasterMinter,
             FiatTokenProxy
         )
     {
@@ -173,10 +177,10 @@ contract DeployFiatTokenV1 is Script {
         external
         returns (
             FiatTokenV1,
-            MasterMinter,
             FiatTokenProxy
         )
     {
         return _deploy(impl);
     }
 }
+
