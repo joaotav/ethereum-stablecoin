@@ -84,21 +84,36 @@ contract DeployFiatTokenV1 is Script {
      * @dev Helper function to deploy or use existing implementation
      */
     function getOrDeployImpl(address _impl) internal returns (FiatTokenV1) {
-        if (_impl != address(0)) {
+        FiatTokenV1 fiatTokenV1;
+
+        if (_impl == address(0)) {
+            fiatTokenV1 = new FiatTokenV1();
+
+            // Initializing the implementation contract with dummy values here prevents
+            // it from being initialized later on with different parameters. Without this,
+            // anyone could call initialize() directly on the implementation contract
+            // and set arbitrary parameter values. Dummy values can be used here as
+            // the actual values for the deployed token are stored in the proxy contract's
+            // storage, not the implementation contract's storage.
+            fiatTokenV1.initialize(
+                "",
+                "",
+                "",
+                0,
+                THROWAWAY_ADDRESS,
+                THROWAWAY_ADDRESS,
+                THROWAWAY_ADDRESS,
+                THROWAWAY_ADDRESS
+            );
+        } else {
             console.log(
                 "Using existing FiatTokenV1 implementation at: %s",
                 _impl
             );
-            return FiatTokenV1(_impl);
-        } else {
-            console.log("Deploying new FiatTokenV1 implementation...");
-            FiatTokenV1 newImpl = new FiatTokenV1();
-            console.log(
-                "New FiatTokenV1 implementation deployed at: %s",
-                address(newImpl)
-            );
-            return newImpl;
+            fiatTokenV1 = FiatTokenV1(_impl);
         }
+
+        return fiatTokenV1;
     }
 
     /**
@@ -149,7 +164,6 @@ contract DeployFiatTokenV1 is Script {
         console.log("\n=== Deployment Summary ===");
         console.log("FiatTokenV1 Implementation: %s", address(fiatTokenV1));
         console.log("FiatTokenProxy: %s", address(proxy));
-        console.log("MasterMinter (address): %s", masterMinter);
         console.log("==========================\n");
 
         return (fiatTokenV1, proxy);
