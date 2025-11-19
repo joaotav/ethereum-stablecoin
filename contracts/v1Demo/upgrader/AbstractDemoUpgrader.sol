@@ -28,7 +28,7 @@ import {
 
 /**
  * @dev An abstract contract to encapsulate any common logic
- * for any V2+ Upgrader contracts.
+ * for Upgrader contracts.
  */
 abstract contract AbstractDemoUpgrader is Ownable {
     using SafeMath for uint256;
@@ -63,7 +63,7 @@ abstract contract AbstractDemoUpgrader is Ownable {
     }
 
     /**
-     * @notice The address of the FiatTokenV2 implementation contract
+     * @notice The address of the new implementation contract
      * @return Contract address
      */
     function implementation() external view returns (address) {
@@ -71,7 +71,7 @@ abstract contract AbstractDemoUpgrader is Ownable {
     }
 
     /**
-     * @notice The address of the V2UpgraderHelper contract
+     * @notice The address of the UpgraderHelper contract
      * @return Contract address
      */
     function helper() external view returns (address) {

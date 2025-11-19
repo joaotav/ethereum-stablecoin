@@ -25,12 +25,12 @@ import { V1DemoUpgraderHelper } from "./helpers/V1DemoUpgraderHelper.sol";
 import { AbstractDemoUpgrader } from "./AbstractDemoUpgrader.sol";
 
 /**
- * @title V2.1 Upgrader
- * @notice Performs FiatToken v2.1 upgrade, and runs a basic sanity test in a single
- * atomic transaction, rolling back if any issues are found. By performing the
- * upgrade atomically, it ensures that there is no disruption of service if the
+ * @title V1Demo Upgrader
+ * @notice Performs FiatToken v1Demo example upgrade, and runs a basic sanity test
+ * in a single atomic transaction, rolling back if any issues are found. By performing
+ * the upgrade atomically, it ensures that there is no disruption of service if the
  * upgrade is not successful for some unforeseen circumstances.
- * @dev Read doc/v2.1_upgrade.md
+ * @dev Read doc/v2.2_upgrade.md
  */
 contract V1DemoUpgrader is AbstractDemoUpgrader {
     using SafeMath for uint256;

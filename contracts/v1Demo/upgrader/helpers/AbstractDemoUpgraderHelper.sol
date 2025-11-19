@@ -20,7 +20,7 @@ pragma solidity 0.6.12;
 import { Ownable } from "../../../v1/Ownable.sol";
 
 /**
- * @dev An abstract contract to encapsulate any common logic for any V2+ Upgrader Helper contracts.
+ * @dev An abstract contract to encapsulate any common logic for any Upgrader Helper contracts.
  * The helper enables the upgrader to read some contract state before it renounces the
  * proxy admin role (Proxy admins cannot call delegated methods).
  */

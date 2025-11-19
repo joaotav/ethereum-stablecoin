@@ -22,7 +22,7 @@ pragma solidity 0.6.12;
 import { FiatTokenV1 } from "../v1/FiatTokenV1.sol";
 
 /**
- * @title FiatTokenV1Upgraded
+ * @title FiatTokenV1Demo
  * @dev ERC20 Token backed by fiat reserves
  */
 
@@ -42,7 +42,7 @@ contract FiatTokenV1Demo is FiatTokenV1 {
     }
 
     /**
-     * @notice Initialize v1Upgraded
+     * @notice Initialize v1Demo
      */
     function initializeV1Demo(string calldata newVersion) external {
         require(initialized && _initializedVersion == 0);

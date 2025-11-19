@@ -23,8 +23,8 @@ import { FiatTokenV1 } from "../../../v1/FiatTokenV1.sol";
 import { AbstractDemoUpgraderHelper } from "./AbstractDemoUpgraderHelper.sol";
 
 /**
- * @title V2 Upgrader Helper
- * @dev Enables V2Upgrader to read some contract state before it renounces the
+ * @title Upgrader Helper
+ * @dev Enables Upgrader to read some contract state before it renounces the
  * proxy admin role. (Proxy admins cannot call delegated methods). It is also
  * used to test approve/transferFrom.
  */
