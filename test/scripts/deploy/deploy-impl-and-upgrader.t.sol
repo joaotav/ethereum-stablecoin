@@ -22,9 +22,11 @@ pragma experimental ABIEncoderV2; // needed for compiling older solc versions: h
 import { TestUtils } from "./TestUtils.sol";
 import {
     DeployImplAndUpgrader
-} from "../../../scripts/deploy/deploy-impl-and-upgrader.s.sol";
-import { FiatTokenV2_2 } from "../../../contracts/v2/FiatTokenV2_2.sol";
-import { V2_2Upgrader } from "../../../contracts/v2/upgrader/V2_2Upgrader.sol";
+} from "../../../scripts/deploy/deploy-V1Demo-impl-and-upgrader.s.sol";
+import { FiatTokenV1Demo } from "../../../contracts/v1Demo/FiatTokenV1Demo.sol";
+import {
+    V1DemoUpgrader
+} from "../../../contracts/v1Demo/upgrader/V1DemoUpgrader.sol";
 
 // solhint-disable func-name-mixedcase
 
@@ -40,21 +42,21 @@ contract DeployImplAndUpgraderTest is TestUtils {
     }
 
     function test_DeployImplAndUpgraderWithAllEnvConfigured() public {
-        (FiatTokenV2_2 v2_2, V2_2Upgrader upgrader) = deployScript.run();
+        (FiatTokenV1Demo v1Demo, V1DemoUpgrader upgrader) = deployScript.run();
 
-        validateImpl(v2_2);
+        validateImpl(v1Demo);
         validateUpgrader(
             upgrader,
             vm.envAddress("FIAT_TOKEN_PROXY_ADDRESS"),
-            address(v2_2)
+            address(v1Demo)
         );
     }
 
     function test_DeployImplAndUpgraderWithPredeployedImpl() public {
         vm.prank(deployer);
-        FiatTokenV2_2 predeployedImpl = new FiatTokenV2_2();
+        FiatTokenV1Demo predeployedImpl = new FiatTokenV1Demo();
 
-        (, V2_2Upgrader upgrader) = deployScript.deploy(
+        (, V1DemoUpgrader upgrader) = deployScript.deploy(
             address(predeployedImpl)
         );
 
@@ -66,7 +68,7 @@ contract DeployImplAndUpgraderTest is TestUtils {
     }
 
     function validateUpgrader(
-        V2_2Upgrader upgrader,
+        V1DemoUpgrader upgrader,
         address proxy,
         address impl
     ) internal {
@@ -74,6 +76,23 @@ contract DeployImplAndUpgraderTest is TestUtils {
         assertEq(upgrader.proxy(), proxy);
         assertEq(upgrader.newProxyAdmin(), proxyAdmin);
         assertEq(upgrader.owner(), vm.addr(deployerPrivateKey));
-        assertEq(upgrader.accountsToBlacklist(), accountsToBlacklist);
+
+        assertEq(upgrader.newVersion(), "V1Demo");
+        // assertEq(upgrader.accountsToBlacklist(), accountsToBlacklist);
+    }
+
+    // Overload (not override) - adds V1Demo-specific validation
+    function validateImpl(FiatTokenV1Demo impl) internal {
+        assertEq(impl.name(), "");
+        assertEq(impl.symbol(), "");
+        assertEq(impl.currency(), "");
+        assert(impl.decimals() == 0);
+        assertEq(impl.owner(), address(1));
+        assertEq(impl.masterMinter(), address(1));
+        assertEq(impl.pauser(), address(1));
+        assertEq(impl.blacklister(), address(1));
+
+        // V1Demo-specific: check version is initialized with empty string
+        assertEq(impl.version(), "");
     }
 }

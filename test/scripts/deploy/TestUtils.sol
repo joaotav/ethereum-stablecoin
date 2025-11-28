@@ -20,24 +20,25 @@ pragma solidity 0.6.12;
 pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
 
 import "forge-std/Test.sol"; // solhint-disable no-global-import
-import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
+// import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
 import { FiatTokenProxy } from "../../../contracts/v1/FiatTokenProxy.sol";
-import { FiatTokenV2_2 } from "../../../contracts/v2/FiatTokenV2_2.sol";
-import {
-    AbstractV2Upgrader
-} from "../../../contracts/v2/upgrader/AbstractV2Upgrader.sol";
+import { FiatTokenV1 } from "../../../contracts/v1/FiatTokenV1.sol";
+
+// import {
+//     AbstractV2Upgrader
+// } from "../../../contracts/v2/upgrader/AbstractV2Upgrader.sol";
 
 contract TestUtils is Test {
     uint256 internal deployerPrivateKey = 1;
     uint256 internal proxyAdminPrivateKey = 2;
-    uint256 internal masterMinterOwnerPrivateKey = 3;
+    uint256 internal masterMinterPrivateKey = 3;
     uint256 internal ownerPrivateKey = 4;
     uint256 internal pauserPrivateKey = 5;
     uint256 internal blacklisterPrivateKey = 6;
 
     address internal deployer = vm.addr(deployerPrivateKey);
     address internal proxyAdmin = vm.addr(proxyAdminPrivateKey);
-    address internal masterMinterOwner = vm.addr(masterMinterOwnerPrivateKey);
+    address internal masterMinterOwner = vm.addr(masterMinterPrivateKey);
     address internal owner = vm.addr(ownerPrivateKey);
     address internal pauser = vm.addr(pauserPrivateKey);
     address internal blacklister = vm.addr(blacklisterPrivateKey);
@@ -47,12 +48,12 @@ contract TestUtils is Test {
     string internal tokenSymbol = "USDC";
     string internal tokenCurrency = "USD";
 
-    string internal blacklistFileName = "test.blacklist.remote.json";
+    // string internal blacklistFileName = "test.blacklist.remote.json";
 
-    address[] internal accountsToBlacklist = [
-        0x04DBA1194ee10112fE6C3207C0687DEf0e78baCf,
-        0xb6f5ec1A0a9cd1526536D3F0426c429529471F40
-    ];
+    // address[] internal accountsToBlacklist = [
+    //     0x04DBA1194ee10112fE6C3207C0687DEf0e78baCf,
+    //     0xb6f5ec1A0a9cd1526536D3F0426c429529471F40
+    // ];
 
     function setUp() public virtual {
         vm.setEnv("TOKEN_NAME", tokenName);
@@ -71,36 +72,39 @@ contract TestUtils is Test {
 
         // Deploy an instance of proxy contract to configure contract address in env
         vm.prank(deployer);
-        FiatTokenV2_2 v2_2 = new FiatTokenV2_2();
+        FiatTokenV1 v1 = new FiatTokenV1();
 
         vm.prank(proxyAdmin);
-        FiatTokenProxy proxy = new FiatTokenProxy(address(v2_2));
+        FiatTokenProxy proxy = new FiatTokenProxy(address(v1));
 
         vm.startPrank(deployer);
-        MasterMinter masterMinter = new MasterMinter(address(proxy));
-        masterMinter.transferOwnership(masterMinterOwner);
 
-        FiatTokenV2_2 proxyAsV2_2 = FiatTokenV2_2(address(proxy));
+        // MasterMinter masterMinter = new MasterMinter(address(proxy));
+        // masterMinter.transferOwnership(masterMinterOwner);
 
-        proxyAsV2_2.initialize(
+        FiatTokenV1 proxyAsV1 = FiatTokenV1(address(proxy));
+
+        proxyAsV1.initialize(
             tokenName,
             tokenSymbol,
-            "USD",
+            tokenCurrency,
             decimals,
-            address(masterMinter),
+            masterMinterOwner,
             pauser,
             blacklister,
-            vm.addr(ownerPrivateKey)
+            owner
         );
-        proxyAsV2_2.initializeV2(tokenName);
-        proxyAsV2_2.initializeV2_1(owner);
-        proxyAsV2_2.initializeV2_2(new address[](0), tokenSymbol);
+
+        // proxyAsV1.initializeV2(tokenName);
+        // proxyAsV1.initializeV2_1(owner);
+        // proxyAsV1.initializeV2_2(new address[](0), tokenSymbol);
+
         vm.setEnv("FIAT_TOKEN_PROXY_ADDRESS", vm.toString(address(proxy)));
 
-        vm.setEnv("BLACKLIST_FILE_NAME", blacklistFileName);
+        // vm.setEnv("BLACKLIST_FILE_NAME", blacklistFileName);
     }
 
-    function validateImpl(FiatTokenV2_2 impl) internal {
+    function validateImpl(FiatTokenV1 impl) internal {
         assertEq(impl.name(), "");
         assertEq(impl.symbol(), "");
         assertEq(impl.currency(), "");
@@ -111,10 +115,10 @@ contract TestUtils is Test {
         assertEq(impl.blacklister(), address(1));
     }
 
-    function validateMasterMinter(MasterMinter masterMinter, address _proxy)
-        internal
-    {
-        assertEq(masterMinter.owner(), masterMinterOwner);
-        assertEq(address(masterMinter.getMinterManager()), _proxy);
-    }
+    // function validateMasterMinter(MasterMinter masterMinter, address _proxy)
+    //     internal
+    // {
+    //     assertEq(masterMinter.owner(), masterMinterOwner);
+    //     assertEq(address(masterMinter.getMinterManager()), _proxy);
+    // }
 }
