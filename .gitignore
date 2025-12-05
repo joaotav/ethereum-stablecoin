@@ -2,6 +2,7 @@
 .env*
 !.env.example
 **/.DS_Store
+foundry_test_env.sh
 
 artifacts/
 broadcast/
