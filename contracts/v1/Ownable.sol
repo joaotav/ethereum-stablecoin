@@ -23,7 +23,7 @@
  * SOFTWARE.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 /**
  * @notice The Ownable contract has an owner address, and provides basic
@@ -33,6 +33,7 @@ pragma solidity 0.6.12;
  * 1. Consolidate OwnableStorage into this contract (7/13/18)
  * 2. Reformat, conform to Solidity 0.6 syntax, and add error messages (5/13/20)
  * 3. Make public functions external (5/27/20)
+ * 4. Conform to Solidity 0.8 syntax (constructor visibility removed) (11/28/25)
  */
 contract Ownable {
     // Owner of the contract
@@ -48,7 +49,7 @@ contract Ownable {
     /**
      * @dev The constructor sets the original owner of the contract to the sender account.
      */
-    constructor() public {
+    constructor() {
         setOwner(msg.sender);
     }
 

@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import { Proxy } from "./Proxy.sol";
 import { Address } from "@openzeppelin/contracts/utils/Address.sol";
@@ -29,6 +29,7 @@ import { Address } from "@openzeppelin/contracts/utils/Address.sol";
  * Modifications:
  * 1. Reformat, conform to Solidity 0.6 syntax, and add error messages (5/13/20)
  * 2. Use Address utility library from the latest OpenZeppelin (5/13/20)
+ * 3. Conform to Solidity 0.8 syntax (constructor visibility removed) (11/28/25)
  */
 contract UpgradeabilityProxy is Proxy {
     /**
@@ -49,7 +50,7 @@ contract UpgradeabilityProxy is Proxy {
      * @dev Contract constructor.
      * @param implementationContract Address of the initial implementation.
      */
-    constructor(address implementationContract) public {
+    constructor(address implementationContract) {
         assert(
             IMPLEMENTATION_SLOT ==
                 keccak256("org.zeppelinos.proxy.implementation")

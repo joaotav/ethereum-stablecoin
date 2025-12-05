@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import { UpgradeabilityProxy } from "./UpgradeabilityProxy.sol";
 
@@ -27,6 +27,7 @@ import { UpgradeabilityProxy } from "./UpgradeabilityProxy.sol";
  * Modifications:
  * 1. Reformat, conform to Solidity 0.6 syntax, and add error messages (5/13/20)
  * 2. Remove ifAdmin modifier from admin() and implementation() (5/13/20)
+ * 3. Conform to Solidity 0.8 syntax (constructor visibility removed) (11/28/25)
  */
 contract AdminUpgradeabilityProxy is UpgradeabilityProxy {
     /**
@@ -63,7 +64,6 @@ contract AdminUpgradeabilityProxy is UpgradeabilityProxy {
      * @param implementationContract address of the initial implementation.
      */
     constructor(address implementationContract)
-        public
         UpgradeabilityProxy(implementationContract)
     {
         assert(ADMIN_SLOT == keccak256("org.zeppelinos.proxy.admin"));
