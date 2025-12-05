@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
-pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
+pragma solidity 0.8.19;
+// pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
 
 import { TestUtils } from "./TestUtils.sol";
 import {
@@ -44,7 +44,7 @@ contract DeployImplAndUpgraderTest is TestUtils {
     function test_DeployImplAndUpgraderWithAllEnvConfigured() public {
         (FiatTokenV1Demo v1Demo, V1DemoUpgrader upgrader) = deployScript.run();
 
-        validateImpl(v1Demo);
+        validateV1DemoImpl(v1Demo);
         validateUpgrader(
             upgrader,
             vm.envAddress("FIAT_TOKEN_PROXY_ADDRESS"),
@@ -81,8 +81,8 @@ contract DeployImplAndUpgraderTest is TestUtils {
         // assertEq(upgrader.accountsToBlacklist(), accountsToBlacklist);
     }
 
-    // Overload (not override) - adds V1Demo-specific validation
-    function validateImpl(FiatTokenV1Demo impl) internal {
+    // Renamed to avoid overload ambiguity - adds V1Demo-specific validation
+    function validateV1DemoImpl(FiatTokenV1Demo impl) internal {
         assertEq(impl.name(), "");
         assertEq(impl.symbol(), "");
         assertEq(impl.currency(), "");

@@ -16,26 +16,26 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
-pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
+pragma solidity 0.8.19;
+// pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
 
 import { TestUtils } from "./TestUtils.sol";
 import {
     DeployFiatTokenV1
 } from "../../../scripts/deploy/deploy-fiat-token-v1.s.sol";
-import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
+// import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
 import { FiatTokenProxy } from "../../../contracts/v1/FiatTokenProxy.sol";
 import { FiatTokenV1 } from "../../../contracts/v1/FiatTokenV1.sol";
 
 // solhint-disable func-name-mixedcase
 
 contract DeployFiatTokenTest is TestUtils {
-    DeployFiatToken private deployScript;
+    DeployFiatTokenV1 private deployScript;
 
     function setUp() public override {
         TestUtils.setUp();
 
-        vm.prank(deployer);
+        // vm.prank(deployer);
         deployScript = new DeployFiatTokenV1();
         deployScript.setUp();
     }
@@ -64,10 +64,7 @@ contract DeployFiatTokenTest is TestUtils {
         validateProxy(proxy, address(predeployedImpl));
     }
 
-    function validateProxy(
-        FiatTokenProxy proxy,
-        address _impl,
-    ) internal {
+    function validateProxy(FiatTokenProxy proxy, address _impl) internal {
         assertEq(proxy.admin(), proxyAdmin);
         assertEq(proxy.implementation(), _impl);
 
@@ -79,6 +76,6 @@ contract DeployFiatTokenTest is TestUtils {
         assertEq(proxyAsV1.owner(), owner);
         assertEq(proxyAsV1.pauser(), pauser);
         assertEq(proxyAsV1.blacklister(), blacklister);
-        assertEq(proxyAsV1.masterMinter(), masterMinter);
+        assertEq(proxyAsV1.masterMinter(), masterMinterOwner);
     }
 }

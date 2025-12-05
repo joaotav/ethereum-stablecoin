@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
-pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
+pragma solidity 0.8.19;
+// pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
 
 import "forge-std/Test.sol"; // solhint-disable no-global-import
 // import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
@@ -73,6 +73,7 @@ contract TestUtils is Test {
         // Deploy an instance of proxy contract to configure contract address in env
         vm.prank(deployer);
         FiatTokenV1 v1 = new FiatTokenV1();
+        vm.stopPrank();
 
         vm.prank(proxyAdmin);
         FiatTokenProxy proxy = new FiatTokenProxy(address(v1));
@@ -98,6 +99,8 @@ contract TestUtils is Test {
         // proxyAsV1.initializeV2(tokenName);
         // proxyAsV1.initializeV2_1(owner);
         // proxyAsV1.initializeV2_2(new address[](0), tokenSymbol);
+
+        vm.stopPrank();
 
         vm.setEnv("FIAT_TOKEN_PROXY_ADDRESS", vm.toString(address(proxy)));
 
