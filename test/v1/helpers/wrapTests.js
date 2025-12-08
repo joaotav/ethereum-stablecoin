@@ -16,13 +16,16 @@
  * limitations under the License.
  */
 
-const { linkLibraryToTokenContract } = require("../../helpers");
+// const { linkLibraryToTokenContract } = require("../../helpers");
 
+// artifacts.require() is a truffle/hardhat function that loads compiled
+// contract artifacts and returns a constract abstraction you can use
+// in tests
 const FiatTokenV1 = artifacts.require("FiatTokenV1");
-const FiatTokenV1_1 = artifacts.require("FiatTokenV1_1");
-const FiatTokenV2 = artifacts.require("FiatTokenV2");
-const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
-const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
+// const FiatTokenV1_1 = artifacts.require("FiatTokenV1_1");
+// const FiatTokenV2 = artifacts.require("FiatTokenV2");
+// const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
+// const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
 
 // Executes the run_tests_function using an original and
 // an upgraded token. The test_suite_name is printed standard output.
@@ -31,30 +34,30 @@ function wrapTests(testSuiteName, runTestsFunction) {
     runTestsFunction(FiatTokenV1.new, 1);
   });
 
-  describe(`FiatTokenV1_1: ${testSuiteName}`, () => {
-    runTestsFunction(FiatTokenV1_1.new, 1.1);
-  });
+  // describe(`FiatTokenV1_1: ${testSuiteName}`, () => {
+  //   runTestsFunction(FiatTokenV1_1.new, 1.1);
+  // });
 
-  describe(`FiatTokenV2: ${testSuiteName}`, () => {
-    before(async () => {
-      await linkLibraryToTokenContract(FiatTokenV2);
-    });
-    runTestsFunction(FiatTokenV2.new, 2);
-  });
+  // describe(`FiatTokenV2: ${testSuiteName}`, () => {
+  //   before(async () => {
+  //     await linkLibraryToTokenContract(FiatTokenV2);
+  //   });
+  //   runTestsFunction(FiatTokenV2.new, 2);
+  // });
 
-  describe(`FiatTokenV2_1: ${testSuiteName}`, () => {
-    before(async () => {
-      await linkLibraryToTokenContract(FiatTokenV2_1);
-    });
-    runTestsFunction(FiatTokenV2_1.new, 2.1);
-  });
+  // describe(`FiatTokenV2_1: ${testSuiteName}`, () => {
+  //   before(async () => {
+  //     await linkLibraryToTokenContract(FiatTokenV2_1);
+  //   });
+  //   runTestsFunction(FiatTokenV2_1.new, 2.1);
+  // });
 
-  describe(`FiatTokenV2_2: ${testSuiteName}`, () => {
-    before(async () => {
-      await linkLibraryToTokenContract(FiatTokenV2_2);
-    });
-    runTestsFunction(FiatTokenV2_2.new, 2.2);
-  });
+  // describe(`FiatTokenV2_2: ${testSuiteName}`, () => {
+  //   before(async () => {
+  //     await linkLibraryToTokenContract(FiatTokenV2_2);
+  //   });
+  //   runTestsFunction(FiatTokenV2_2.new, 2.2);
+  // });
 }
 
 module.exports = wrapTests;

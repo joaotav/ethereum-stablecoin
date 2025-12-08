@@ -21,18 +21,18 @@ import { assert } from "chai";
 import { solidityPack } from "ethereumjs-abi";
 import {
   FiatTokenProxyInstance,
-  FiatTokenV1_1Instance,
+  // FiatTokenV1_1Instance,
   FiatTokenV1Instance,
-  FiatTokenV2_1Instance,
-  FiatTokenV2_2Instance,
-  FiatTokenV2Instance,
+  // FiatTokenV2_1Instance,
+  // FiatTokenV2_2Instance,
+  // FiatTokenV2Instance,
 } from "../../@types/generated";
 import _ from "lodash";
 
 const FiatTokenV1 = artifacts.require("FiatTokenV1");
-const FiatTokenV2 = artifacts.require("FiatTokenV2");
-const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
-const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
+// const FiatTokenV2 = artifacts.require("FiatTokenV2");
+// const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
+// const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
 const SignatureChecker = artifacts.require("SignatureChecker");
 
 export async function expectRevert(
@@ -134,14 +134,12 @@ export function generateAccounts(n: number): string[] {
 }
 
 export async function initializeToVersion(
-  proxyOrImplementation:
-    | FiatTokenProxyInstance
-    | FiatTokenV1Instance
-    | FiatTokenV1_1Instance
-    | FiatTokenV2Instance
-    | FiatTokenV2_1Instance
-    | FiatTokenV2_2Instance,
-  version: "1" | "1.1" | "2" | "2.1" | "2.2",
+  proxyOrImplementation: FiatTokenProxyInstance | FiatTokenV1Instance,
+  // | FiatTokenV1_1Instance
+  // | FiatTokenV2Instance
+  // | FiatTokenV2_1Instance
+  // | FiatTokenV2_2Instance,
+  version: "1", //| "1.1" | "2" | "2.1" | "2.2",
   fiatTokenOwner: string,
   lostAndFound: string,
   accountsToBlacklist: string[] = []
@@ -158,22 +156,22 @@ export async function initializeToVersion(
     fiatTokenOwner
   );
 
-  if (version >= "2") {
-    const proxyAsV2 = await FiatTokenV2.at(proxyOrImplementation.address);
-    await proxyAsV2.initializeV2("USDC", {
-      from: fiatTokenOwner,
-    });
-  }
+  // if (version >= "2") {
+  //   const proxyAsV2 = await FiatTokenV2.at(proxyOrImplementation.address);
+  //   await proxyAsV2.initializeV2("USDC", {
+  //     from: fiatTokenOwner,
+  //   });
+  // }
 
-  if (version >= "2.1") {
-    const proxyAsV2_1 = await FiatTokenV2_1.at(proxyOrImplementation.address);
-    await proxyAsV2_1.initializeV2_1(lostAndFound);
-  }
+  // if (version >= "2.1") {
+  //   const proxyAsV2_1 = await FiatTokenV2_1.at(proxyOrImplementation.address);
+  //   await proxyAsV2_1.initializeV2_1(lostAndFound);
+  // }
 
-  if (version >= "2.2") {
-    const proxyAsV2_2 = await FiatTokenV2_2.at(proxyOrImplementation.address);
-    await proxyAsV2_2.initializeV2_2(accountsToBlacklist, "USDCUSDC");
-  }
+  // if (version >= "2.2") {
+  //   const proxyAsV2_2 = await FiatTokenV2_2.at(proxyOrImplementation.address);
+  //   await proxyAsV2_2.initializeV2_2(accountsToBlacklist, "USDCUSDC");
+  // }
 }
 
 export async function linkLibraryToTokenContract<

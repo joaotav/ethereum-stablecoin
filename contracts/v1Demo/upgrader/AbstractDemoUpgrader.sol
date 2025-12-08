@@ -16,9 +16,9 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
-import { SafeMath } from "@openzeppelin/contracts/math/SafeMath.sol";
+import { SafeMath } from "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import { Ownable } from "../../v1/Ownable.sol";
 import { FiatTokenProxy } from "../../v1/FiatTokenProxy.sol";
@@ -40,18 +40,18 @@ abstract contract AbstractDemoUpgrader is Ownable {
 
     /**
      * @notice Constructor
-     * @param proxy             FiatTokenProxy contract
-     * @param implementation    Address of the implementation contract
-     * @param newProxyAdmin     Grantee of proxy admin role after upgrade
+     * @param __proxy             FiatTokenProxy contract
+     * @param __implementation    Address of the implementation contract
+     * @param __newProxyAdmin     Grantee of proxy admin role after upgrade
      */
     constructor(
-        FiatTokenProxy proxy,
-        address implementation,
-        address newProxyAdmin
-    ) public Ownable() {
-        _proxy = proxy;
-        _implementation = implementation;
-        _newProxyAdmin = newProxyAdmin;
+        FiatTokenProxy __proxy,
+        address __implementation,
+        address __newProxyAdmin
+    ) Ownable() {
+        _proxy = __proxy;
+        _implementation = __implementation;
+        _newProxyAdmin = __newProxyAdmin;
     }
 
     /**
@@ -117,6 +117,7 @@ abstract contract AbstractDemoUpgrader is Ownable {
      */
     function tearDown() internal {
         _helper.tearDown();
-        selfdestruct(msg.sender);
+        // solhint-disable-next-line deprecation
+        selfdestruct(payable(msg.sender));
     }
 }

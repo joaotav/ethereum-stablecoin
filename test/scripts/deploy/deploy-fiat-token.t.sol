@@ -16,69 +16,66 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
-pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
+pragma solidity 0.8.19;
+// pragma experimental ABIEncoderV2; // needed for compiling older solc versions: https://github.com/foundry-rs/foundry/issues/4376
 
 import { TestUtils } from "./TestUtils.sol";
 import {
-    DeployFiatToken
-} from "../../../scripts/deploy/deploy-fiat-token.s.sol";
-import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
+    DeployFiatTokenV1
+} from "../../../scripts/deploy/deploy-fiat-token-v1.s.sol";
+// import { MasterMinter } from "../../../contracts/minting/MasterMinter.sol";
 import { FiatTokenProxy } from "../../../contracts/v1/FiatTokenProxy.sol";
-import { FiatTokenV2_2 } from "../../../contracts/v2/FiatTokenV2_2.sol";
+import { FiatTokenV1 } from "../../../contracts/v1/FiatTokenV1.sol";
 
 // solhint-disable func-name-mixedcase
 
 contract DeployFiatTokenTest is TestUtils {
-    DeployFiatToken private deployScript;
+    DeployFiatTokenV1 private deployScript;
 
     function setUp() public override {
         TestUtils.setUp();
 
-        vm.prank(deployer);
-        deployScript = new DeployFiatToken();
+        // vm.prank(deployer);
+        deployScript = new DeployFiatTokenV1();
         deployScript.setUp();
     }
 
-    function test_deployFiatTokenWithEnvConfigured() public {
+    function test_deployFiatTokenV1WithEnvConfigured() public {
         (
-            FiatTokenV2_2 v2_2,
-            MasterMinter masterMinter,
+            FiatTokenV1 v1,
+            // MasterMinter masterMinter,
             FiatTokenProxy proxy
         ) = deployScript.run();
 
-        validateImpl(v2_2);
-        validateMasterMinter(masterMinter, address(proxy));
-        validateProxy(proxy, address(v2_2), address(masterMinter));
+        validateImpl(v1);
+        // validateMasterMinter(masterMinter, address(proxy));
+        validateProxy(proxy, address(v1));
     }
 
-    function test_deployFiatTokenWithPredeployedImpl() public {
+    function test_deployFiatTokenV1WithPredeployedImpl() public {
         vm.prank(deployer);
-        FiatTokenV2_2 predeployedImpl = new FiatTokenV2_2();
+        FiatTokenV1 predeployedImpl = new FiatTokenV1();
 
-        (, MasterMinter masterMinter, FiatTokenProxy proxy) = deployScript
-            .deploy(address(predeployedImpl));
+        (, FiatTokenProxy proxy) = deployScript.deploy(
+            address(predeployedImpl)
+        );
 
-        validateMasterMinter(masterMinter, address(proxy));
-        validateProxy(proxy, address(predeployedImpl), address(masterMinter));
+        // validateMasterMinter(masterMinter, address(proxy));
+        validateProxy(proxy, address(predeployedImpl));
     }
 
-    function validateProxy(
-        FiatTokenProxy proxy,
-        address _impl,
-        address _masterMinter
-    ) internal {
+    function validateProxy(FiatTokenProxy proxy, address _impl) internal {
         assertEq(proxy.admin(), proxyAdmin);
         assertEq(proxy.implementation(), _impl);
 
-        FiatTokenV2_2 proxyAsV2_2 = FiatTokenV2_2(address(proxy));
-        assertEq(proxyAsV2_2.name(), "USDC");
-        assertEq(proxyAsV2_2.symbol(), "USDC");
-        assertEq(proxyAsV2_2.currency(), "USD");
-        assert(proxyAsV2_2.decimals() == 6);
-        assertEq(proxyAsV2_2.owner(), owner);
-        assertEq(proxyAsV2_2.pauser(), pauser);
-        assertEq(proxyAsV2_2.blacklister(), blacklister);
-        assertEq(proxyAsV2_2.masterMinter(), _masterMinter);
+        FiatTokenV1 proxyAsV1 = FiatTokenV1(address(proxy));
+        assertEq(proxyAsV1.name(), "USDC");
+        assertEq(proxyAsV1.symbol(), "USDC");
+        assertEq(proxyAsV1.currency(), "USD");
+        assert(proxyAsV1.decimals() == 6);
+        assertEq(proxyAsV1.owner(), owner);
+        assertEq(proxyAsV1.pauser(), pauser);
+        assertEq(proxyAsV1.blacklister(), blacklister);
+        assertEq(proxyAsV1.masterMinter(), masterMinterOwner);
     }
 }

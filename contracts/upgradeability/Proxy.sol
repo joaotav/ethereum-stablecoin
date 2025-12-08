@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 /**
  * @notice Implements delegation of calls to other contracts, with proper
@@ -26,6 +26,7 @@ pragma solidity 0.6.12;
  * @dev Forked from https://github.com/zeppelinos/zos-lib/blob/8a16ef3ad17ec7430e3a9d2b5e3f39b8204f8c8d/contracts/upgradeability/Proxy.sol
  * Modifications:
  * 1. Reformat and conform to Solidity 0.6 syntax (5/13/20)
+ * 2. Conform to Solidity 0.8 syntax (11/28/25)
  */
 abstract contract Proxy {
     /**

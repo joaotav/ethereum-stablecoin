@@ -16,9 +16,8 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
-//
 import { FiatTokenV1 } from "../v1/FiatTokenV1.sol";
 
 /**

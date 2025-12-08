@@ -16,9 +16,9 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
-import { SafeMath } from "@openzeppelin/contracts/math/SafeMath.sol";
+import { SafeMath } from "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import { FiatTokenV1Demo } from "../FiatTokenV1Demo.sol";
 import { FiatTokenProxy } from "../../v1/FiatTokenProxy.sol";
 import { V1DemoUpgraderHelper } from "./helpers/V1DemoUpgraderHelper.sol";
@@ -55,18 +55,17 @@ contract V1DemoUpgrader is AbstractDemoUpgrader {
      * @param proxy             FiatTokenProxy contract
      * @param implementation    FiatTokenV1Demo implementation contract
      * @param newProxyAdmin     Grantee of proxy admin role after upgrade
-     * @param newVersion        A string representing the new contract version
+     * @param __newVersion        A string representing the new contract version
      */
     constructor(
         FiatTokenProxy proxy,
         FiatTokenV1Demo implementation,
         address newProxyAdmin,
-        string memory newVersion
+        string memory __newVersion
     )
-        public
         AbstractDemoUpgrader(proxy, address(implementation), newProxyAdmin)
     {
-        _newVersion = newVersion;
+        _newVersion = __newVersion;
         _helper = new V1DemoUpgraderHelper(address(proxy));
     }
 

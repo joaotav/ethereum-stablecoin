@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 // Import token version before the upgrade
 import { FiatTokenV1 } from "../../../v1/FiatTokenV1.sol";
@@ -34,7 +34,6 @@ contract V1DemoUpgraderHelper is AbstractDemoUpgraderHelper {
      * @param fiatTokenProxy    Address of the FiatTokenProxy contract
      */
     constructor(address fiatTokenProxy)
-        public
         AbstractDemoUpgraderHelper(fiatTokenProxy)
     {}
 

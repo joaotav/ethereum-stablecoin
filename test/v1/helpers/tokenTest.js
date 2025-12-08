@@ -29,16 +29,17 @@ const {
   ZERO_ADDRESS,
   ZERO_BYTES32,
 } = require("../../helpers/constants");
-const { linkLibraryToTokenContract } = require("../../helpers");
+
+// const { linkLibraryToTokenContract } = require("../../helpers");
 
 const FiatTokenV1 = artifacts.require("FiatTokenV1");
-const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
+// const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
 const UpgradedFiatTokenNewFields = artifacts.require(
   "UpgradedFiatTokenNewFieldsTest"
 );
-const UpgradedFiatTokenV2_2NewFields = artifacts.require(
-  "UpgradedFiatTokenV2_2NewFieldsTest"
-);
+// const UpgradedFiatTokenV2_2NewFields = artifacts.require(
+//   "UpgradedFiatTokenV2_2NewFieldsTest"
+// );
 const UpgradedFiatTokenNewFieldsNewLogic = artifacts.require(
   "UpgradedFiatTokenNewFieldsNewLogicTest"
 );
@@ -997,22 +998,24 @@ async function getInitializedV1(token) {
   return initialized;
 }
 
-async function deployUpgradedFiatToken(version) {
-  if (version < 2.2) {
-    return FiatTokenV1.new();
-  } else {
-    await linkLibraryToTokenContract(FiatTokenV2_2);
-    return FiatTokenV2_2.new();
-  }
+async function deployUpgradedFiatToken(_version) {
+  return FiatTokenV1.new();
+  // if (version < 2.2) {
+  //   return FiatTokenV1.new();
+  // } else {
+  //   await linkLibraryToTokenContract(FiatTokenV2_2);
+  //   return FiatTokenV2_2.new();
+  // }
 }
 
-async function deployUpgradedFiatTokenNewFields(version) {
-  if (version < 2.2) {
-    return UpgradedFiatTokenNewFields.new();
-  } else {
-    await linkLibraryToTokenContract(UpgradedFiatTokenV2_2NewFields);
-    return UpgradedFiatTokenV2_2NewFields.new();
-  }
+async function deployUpgradedFiatTokenNewFields(_version) {
+  return UpgradedFiatTokenNewFields.new();
+  // if (version < 2.2) {
+  //   return UpgradedFiatTokenNewFields.new();
+  // } else {
+  //   await linkLibraryToTokenContract(UpgradedFiatTokenV2_2NewFields);
+  //   return UpgradedFiatTokenV2_2NewFields.new();
+  // }
 }
 
 /**

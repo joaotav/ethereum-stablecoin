@@ -15,11 +15,14 @@
 # limitations under the License.
 
 [profile.default]
+
 src = "contracts"
 out = "artifacts/foundry"
 cache_path = "cache/foundry"
 script = "scripts"
+optimizer = true
 optimizer_runs = 10000000
+via_ir = true
 libs = [
     "lib",
     "node_modules",

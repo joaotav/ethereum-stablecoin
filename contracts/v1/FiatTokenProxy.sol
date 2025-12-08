@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import {
     AdminUpgradeabilityProxy
@@ -28,7 +28,6 @@ import {
  */
 contract FiatTokenProxy is AdminUpgradeabilityProxy {
     constructor(address implementationContract)
-        public
         AdminUpgradeabilityProxy(implementationContract)
     {}
 }

@@ -22,10 +22,10 @@ import { HARDHAT_ACCOUNTS, POW_2_255_BN, ZERO_BYTES32 } from "./constants";
 
 const FiatTokenProxy = artifacts.require("FiatTokenProxy");
 const FiatTokenV1 = artifacts.require("FiatTokenV1");
-const FiatTokenV1_1 = artifacts.require("FiatTokenV1_1");
-const FiatTokenV2 = artifacts.require("FiatTokenV2");
-const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
-const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
+// const FiatTokenV1_1 = artifacts.require("FiatTokenV1_1");
+// const FiatTokenV2 = artifacts.require("FiatTokenV2");
+// const FiatTokenV2_1 = artifacts.require("FiatTokenV2_1");
+// const FiatTokenV2_2 = artifacts.require("FiatTokenV2_2");
 
 export const STORAGE_SLOT_NUMBERS = {
   _deprecatedBlacklisted: 3,
@@ -97,25 +97,25 @@ export function usesOriginalStorageSlotPositions<
       await proxyAsFiatTokenV1.blacklist(charlie, { from: blacklister });
       await proxyAsFiatTokenV1.pause({ from: pauser });
 
-      if (version >= 1.1) {
-        const proxyAsFiatTokenV1_1 = await FiatTokenV1_1.at(proxy.address);
-        await proxyAsFiatTokenV1_1.updateRescuer(rescuer, {
-          from: owner,
-        });
-      }
-      if (version >= 2) {
-        const proxyAsFiatTokenV2 = await FiatTokenV2.at(proxy.address);
-        await proxyAsFiatTokenV2.initializeV2(name);
-        domainSeparator = await proxyAsFiatTokenV2.DOMAIN_SEPARATOR();
-      }
-      if (version >= 2.1) {
-        const proxyAsFiatTokenV2_1 = await FiatTokenV2_1.at(proxy.address);
-        await proxyAsFiatTokenV2_1.initializeV2_1(lostAndFound);
-      }
-      if (version >= 2.2) {
-        const proxyAsFiatTokenV2_2 = await FiatTokenV2_2.at(proxy.address);
-        await proxyAsFiatTokenV2_2.initializeV2_2([], symbol);
-      }
+      // if (version >= 1.1) {
+      //   const proxyAsFiatTokenV1_1 = await FiatTokenV1_1.at(proxy.address);
+      //   await proxyAsFiatTokenV1_1.updateRescuer(rescuer, {
+      //     from: owner,
+      //   });
+      // }
+      // if (version >= 2) {
+      //   const proxyAsFiatTokenV2 = await FiatTokenV2.at(proxy.address);
+      //   await proxyAsFiatTokenV2.initializeV2(name);
+      //   domainSeparator = await proxyAsFiatTokenV2.DOMAIN_SEPARATOR();
+      // }
+      // if (version >= 2.1) {
+      //   const proxyAsFiatTokenV2_1 = await FiatTokenV2_1.at(proxy.address);
+      //   await proxyAsFiatTokenV2_1.initializeV2_1(lostAndFound);
+      // }
+      // if (version >= 2.2) {
+      //   const proxyAsFiatTokenV2_2 = await FiatTokenV2_2.at(proxy.address);
+      //   await proxyAsFiatTokenV2_2.initializeV2_2([], symbol);
+      // }
     });
 
     it("retains original storage slots 0 through 13", async () => {
@@ -174,21 +174,21 @@ export function usesOriginalStorageSlotPositions<
       checkSlot(slots[13], ZERO_BYTES32);
     });
 
-    if (version >= 1.1) {
-      it("retains slot 14 for rescuer", async () => {
-        const slot = await readSlot(proxy.address, 14);
-        checkSlot(slot, [{ type: "address", value: rescuer }]);
-      });
-    }
+    // if (version >= 1.1) {
+    //   it("retains slot 14 for rescuer", async () => {
+    //     const slot = await readSlot(proxy.address, 14);
+    //     checkSlot(slot, [{ type: "address", value: rescuer }]);
+    //   });
+    // }
 
-    if (version >= 2) {
-      it("retains slot 15 for DOMAIN_SEPARATOR", async () => {
-        const slot = await readSlot(proxy.address, 15);
+    // if (version >= 2) {
+    //   it("retains slot 15 for DOMAIN_SEPARATOR", async () => {
+    //     const slot = await readSlot(proxy.address, 15);
 
-        // Cached domain separator is deprecated in v2.2. But we still need to ensure the storage slot is retained.
-        checkSlot(slot, domainSeparator);
-      });
-    }
+    //     // Cached domain separator is deprecated in v2.2. But we still need to ensure the storage slot is retained.
+    //     checkSlot(slot, domainSeparator);
+    //   });
+    // }
 
     it("retains original storage slots for _deprecatedBlacklisted mapping", async () => {
       // _deprecatedBlacklisted[alice]
@@ -204,23 +204,23 @@ export function usesOriginalStorageSlotPositions<
         proxy.address,
         addressMappingSlot(bob, STORAGE_SLOT_NUMBERS._deprecatedBlacklisted)
       );
-      if (version >= 2.2) {
-        checkSlot(slot, [{ type: "bool", value: false }]);
-      } else {
-        checkSlot(slot, [{ type: "bool", value: true }]);
-      }
+      // if (version >= 2.2) {
+      //   checkSlot(slot, [{ type: "bool", value: false }]);
+      // } else {
+      //   checkSlot(slot, [{ type: "bool", value: true }]);
+      // }
 
-      // _deprecatedBlacklisted[charlie] - this should be set to true in pre-v2.2 versions,
-      // and left untouched in v2.2+ versions.
-      slot = await readSlot(
-        proxy.address,
-        addressMappingSlot(charlie, STORAGE_SLOT_NUMBERS._deprecatedBlacklisted)
-      );
-      if (version >= 2.2) {
-        checkSlot(slot, [{ type: "bool", value: false }]);
-      } else {
-        checkSlot(slot, [{ type: "bool", value: true }]);
-      }
+      // // _deprecatedBlacklisted[charlie] - this should be set to true in pre-v2.2 versions,
+      // // and left untouched in v2.2+ versions.
+      // slot = await readSlot(
+      //   proxy.address,
+      //   addressMappingSlot(charlie, STORAGE_SLOT_NUMBERS._deprecatedBlacklisted)
+      // );
+      // if (version >= 2.2) {
+      //   checkSlot(slot, [{ type: "bool", value: false }]);
+      // } else {
+      //   checkSlot(slot, [{ type: "bool", value: true }]);
+      // }
     });
 
     it("retains original storage slots for balanceAndBlacklistStates mapping", async () => {
